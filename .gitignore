@@ -31,3 +31,18 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 敏感配置文件 ###
+.env
+*.env
+application-local.properties
+application-prod.properties
+application-dev.properties
+
+### 日志文件 ###
+*.log
+logs/
+
+### 临时文件 ###
+*.tmp
+*.temp
