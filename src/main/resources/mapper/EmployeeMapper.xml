@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.vhrone.mapper.EmployeeMapper">
+
+    <resultMap id="AllEmployeeInfo" type="com.example.vhrone.model.Employee" autoMapping="true">
+        <id column="eid" property="id"/>
+        <association property="nation" javaType="com.example.vhrone.model.Nation" autoMapping="true">
+            <id column="nid" property="id"/>
+        </association>
+        <association property="politicsStatus" javaType="com.example.vhrone.model.PoliticsStatus" autoMapping="true">
+            <id column="pid" property="id"/>
+        </association>
+        <association property="department" javaType="com.example.vhrone.model.Department" autoMapping="true">
+            <id column="did" property="id"/>
+        </association>
+        <association property="joblevel" javaType="com.example.vhrone.model.JobLevel" autoMapping="true">
+            <id column="jid" property="id"/>
+        </association>
+        <association property="position" javaType="com.example.vhrone.model.Position" autoMapping="true">
+            <id column="posid" property="id"/>
+        </association>
+    </resultMap>
+
+    <select id="getEmployeeByPage" resultMap="AllEmployeeInfo">
+        SELECT e.*,
+        n.id AS nid, n.name AS nname,
+        p.id AS pid, p.name AS pname,
+        d.id AS did, d.name AS dname,
+        j.id AS jid, j.name AS jname, j.titleLevel AS jtitleLevel,
+        pos.id AS posid, pos.name AS posname
+        FROM employee e
+        LEFT JOIN nation n ON e.nationId = n.id
+        LEFT JOIN politicsstatus p ON e.politicId = p.id
+        LEFT JOIN department d ON e.departmentId = d.id
+        LEFT JOIN joblevel j ON e.jobLevelId = j.id
+        LEFT JOIN position pos ON e.posId = pos.id
+        <where>
+            <if test="keywords != null and keywords != ''">
+                AND e.name LIKE CONCAT('%', #{keywords}, '%')
+            </if>
+            <if test="politicId != null">
+                AND e.politicId = #{politicId}
+            </if>
+            <if test="nationId != null">
+                AND e.nationId = #{nationId}
+            </if>
+            <if test="posId != null">
+                AND e.posId = #{posId}
+            </if>
+            <if test="joblevelId != null">
+                AND e.jobLevelId = #{joblevelId}
+            </if>
+            <if test="engageForm != null and engageForm != ''">
+                AND e.engageForm = #{engageForm}
+            </if>
+            <if test="departmentId != null">
+                AND e.departmentId = #{departmentId}
+            </if>
+            <if test="beginDateScope != null">
+                AND e.beginDate &gt;= #{beginDateScope}
+            </if>
+        </where>
+        <if test="page != null and size != null">
+            LIMIT #{page}, #{size}
+        </if>
+    </select>
+
+    <select id="getCountByKeywords" resultType="java.lang.Long">
+        SELECT COUNT(*) FROM employee e
+        <where>
+            <if test="keywords != null and keywords != ''">
+                AND e.name LIKE CONCAT('%', #{keywords}, '%')
+            </if>
+            <if test="politicId != null">
+                AND e.politicId = #{politicId}
+            </if>
+            <if test="nationId != null">
+                AND e.nationId = #{nationId}
+            </if>
+            <if test="posId != null">
+                AND e.posId = #{posId}
+            </if>
+            <if test="joblevelId != null">
+                AND e.jobLevelId = #{joblevelId}
+            </if>
+            <if test="engageForm != null and engageForm != ''">
+                AND e.engageForm = #{engageForm}
+            </if>
+            <if test="departmentId != null">
+                AND e.departmentId = #{departmentId}
+            </if>
+            <if test="beginDateScope != null">
+                AND e.beginDate &gt;= #{beginDateScope}
+            </if>
+        </where>
+    </select>
+</mapper>
